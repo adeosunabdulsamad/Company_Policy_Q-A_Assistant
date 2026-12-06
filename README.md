@@ -2,7 +2,7 @@
 
 Python Flask service that retrieves numbered sections from `policies/` using
 Cloudflare Workers AI embeddings and Pinecone, then uses a Cloudflare Workers AI
-chat model to answer with verifiable policy citations. Questions that cannot be
+chat model(glm-4.7-flash) that can be changed to answer with verifiable policy citations. Questions that cannot be
 answered from retrieved policy text are refused.
 
 Requires Python 3.10 or newer.
