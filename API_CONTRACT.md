@@ -89,7 +89,7 @@ Lets us check that the service is up before testing.
 | Status | When | Body |
 | :---- | :---- | :---- |
 | `422` (or `400`) | `question` missing, empty, or too long | `{ "error": "<short message>" }` |
-| `500` | Internal failure (e.g. the model provider is unavailable) | `{ "error": "<short message>" }` |
+| `500` | Assistant or provider failure | `{ "error": "<exception message>" }` |
 
 A failed request must return an error status. It must not return `200` with `answered: false`, because that would look like a correct refusal.
 
