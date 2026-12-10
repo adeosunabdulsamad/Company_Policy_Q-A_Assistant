@@ -173,7 +173,7 @@ class AssistantTests(unittest.TestCase):
         with patch.dict(os.environ, environment, clear=True):
             settings = Settings.from_environment()
 
-        self.assertEqual(settings.provider_timeout_ms, 60000)
+        self.assertEqual(settings.provider_timeout_ms, 100000)
         self.assertEqual(
             settings.cloudflare_chat_model, "@cf/zai-org/glm-4.7-flash"
         )
