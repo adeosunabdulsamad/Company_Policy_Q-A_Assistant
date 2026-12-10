@@ -1,9 +1,11 @@
 # Company Policy Q&A Assistant
 
 Python Flask service that retrieves numbered sections from `policies/` using
-Cloudflare Workers AI embeddings and Pinecone, then uses a Cloudflare Workers AI
-chat model(glm-4.7-flash) that can be changed to answer with verifiable policy citations. Questions that cannot be
-answered from retrieved policy text are refused.
+[Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/) embeddings
+and the [Pinecone vector database](https://docs.pinecone.io/), then uses a
+Cloudflare Workers AI chat model `(glm-4.7-flash)` that can be changed to any other model  to answer
+with verifiable policy citations. Questions that cannot be answered from
+retrieved policy text are refused.
 
 Requires Python 3.10 or newer.
 
@@ -43,7 +45,8 @@ Requires Python 3.10 or newer.
    ```
 
    The token needs Workers AI Read and Edit permissions. Keep it private and do
-   not commit `.env`. See [Cloudflare's REST API setup](https://developers.cloudflare.com/workers-ai/get-started/rest-api/).
+   not commit `.env`. See [Cloudflare's REST API setup](https://developers.cloudflare.com/workers-ai/get-started/rest-api/)
+   and the [Pinecone documentation](https://docs.pinecone.io/) for more details.
 
 The service listens on port `8000` by default. Change `PORT` in `.env` to use
 another port. Before serving requests, startup embeds the policy sections,
@@ -84,6 +87,19 @@ IDs and top-level section numbers. A refusal has `answered: false` and an empty
 citations array. Invalid questions return a JSON error with status `422`;
 provider or configuration failures return the logged exception message as a
 JSON error with status `500`.
+
+## Run the tests
+
+With the project's virtual environment activated, run the offline test suite
+from the project directory:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+These tests cover the API, assistant response handling, and evaluation logic.
+Provider and Pinecone calls are mocked, so this suite does not require valid
+Cloudflare or Pinecone credentials and does not make live service requests.
 
 ## Evaluation
 
